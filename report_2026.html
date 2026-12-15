@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Звіт ВЦП — 2026 рік</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+
+  :root {
+    --ink:       #1a1a2e;
+    --ink-soft:  #3d3d5c;
+    --paper:     #faf8f3;
+    --paper2:    #f3f0e8;
+    --accent:    #8b5e3c;
+    --accent2:   #c4813a;
+    --rule:      #d4c9b0;
+    --green:     #2d7a4f;
+    --orange:    #c4813a;
+    --blue:      #2d5a8b;
+    --empty:     #a09880;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 300;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    padding: .5rem 1.5rem;
+    font-size: .78rem;
+    letter-spacing: .03em;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .topbar span { opacity: .6; }
+  .topbar span + span::before { content: '·'; margin: 0 .6rem; opacity: .3; }
+  .topbar-date { margin-left: auto; opacity: .4; font-size: .72rem; padding-left: 1rem; }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,.02) 40px,
+      rgba(255,255,255,.02) 41px
+    );
+  }
+  .header-kpi {
+    font-family: 'Source Serif 4', serif;
+    font-size: .75rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    opacity: .55;
+    margin-bottom: .6rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.25;
+    max-width: 820px;
+    margin: 0 auto .9rem;
+  }
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem 1.5rem;
+    font-size: .82rem;
+    opacity: .7;
+  }
+  .header-meta span::before { content: '·'; margin-right: .5rem; opacity: .4; }
+  .header-meta span:first-child::before { display: none; }
+
+  /* ── LAYOUT ── */
+  .page-wrapper { max-width: 900px; margin: 0 auto; overflow: hidden; box-shadow: 0 0 40px rgba(0,0,0,.08); }
+  .container { padding: 2.5rem 1.5rem 4rem; }
+
+  /* ── CHAPTER ── */
+  .chapter {
+    margin-bottom: 3rem;
+    border-top: 2px solid var(--ink);
+    padding-top: 1.5rem;
+  }
+  .chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .chapter-icon {
+    width: 32px; height: 32px;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .9rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 2rem; }
+  .section-title {
+    font-size: .72rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    font-family: 'Source Serif 4', serif;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: .35rem;
+    margin-bottom: 1rem;
+  }
+
+  /* ── CARD ── */
+  .card {
+    display: flex;
+    gap: 1rem;
+    background: var(--paper2);
+    border-left: 3px solid var(--accent2);
+    padding: 1rem 1.2rem;
+    margin-bottom: .75rem;
+    border-radius: 0 4px 4px 0;
+  }
+  .card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--rule);
+    font-weight: 700;
+    min-width: 1.8rem;
+    line-height: 1;
+    padding-top: .1rem;
+  }
+  .card-body { flex: 1; }
+  .row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: .25rem .75rem;
+    margin-bottom: .3rem;
+    font-size: .88rem;
+  }
+  .label {
+    color: var(--ink-soft);
+    font-weight: 600;
+    font-size: .78rem;
+    letter-spacing: .03em;
+    padding-top: .1rem;
+  }
+  .value { color: var(--ink); }
+
+  /* ── EMPTY ── */
+  .empty {
+    color: var(--empty);
+    font-style: italic;
+    font-size: .88rem;
+    padding: .5rem 0;
+  }
+
+  /* ── BADGES ── */
+  .badge {
+    display: inline-block;
+    padding: .15em .6em;
+    border-radius: 2px;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .badge-green  { background: #d4edda; color: var(--green); }
+  .badge-orange { background: #fde8cb; color: var(--orange); }
+  .badge-blue   { background: #d0e4f5; color: var(--blue); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: .75rem;
+    color: var(--empty);
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ── CONTACTS ── */
+  .contacts {
+    background: var(--paper2);
+    border-bottom: 2px solid var(--rule);
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+  .contacts-photo {
+    width: 180px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    border-right: 2px solid var(--rule);
+  }
+  .contacts-photo img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    filter: sepia(10%);
+    border: 3px solid var(--accent2);
+    box-shadow: 0 2px 12px rgba(0,0,0,.12);
+  }
+  .contacts-info {
+    flex: 1;
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    justify-content: center;
+  }
+  .contacts-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: .3rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: .5rem;
+  }
+  .contacts-row {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .82rem;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .contacts-row strong {
+    color: var(--ink-soft);
+    font-size: .72rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    min-width: 90px;
+    flex-shrink: 0;
+  }
+  .contacts-row a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color .15s;
+  }
+  .contacts-row a:hover { border-bottom-color: var(--accent); }
+  .orcid-icon { width: 1em; vertical-align: middle; margin-right: .2em; }
+
+  @media print {
+    body { background: #fff; }
+    header { background: #000 !important; -webkit-print-color-adjust: exact; }
+  }
+  @media (max-width: 600px) {
+    .row { grid-template-columns: 1fr; }
+    .label { margin-bottom: -.1rem; }
+    .contacts { flex-direction: column; }
+    .contacts-photo { width: 100%; height: 200px; border-right: none; border-bottom: 2px solid var(--rule); }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>Київський політехнічний інститут імені Ігоря Сікорського · ВЦП</span>
+  
+  <span>Навчально-науковий фізико-технічний інститут (НН ФТІ)</span>
+  <span class="topbar-date">Сформовано 15.12.2026 10:09</span>
+</div>
+
+<div class="page-wrapper">
+
+<div class="contacts">
+  <div class="contacts-photo">
+    <img src="https://apd.ipt.kpi.ua/wp-content/uploads/2025/01/MyPhoto2.jpg" alt="Пономаренко Сергій Миколайович">
+  </div>
+  <div class="contacts-info">
+    <div class="contacts-name">Пономаренко Сергій Миколайович</div>
+    <div class="contacts-row"><strong>Email</strong> <a href="mailto:s.ponomarenko@kpi.ua">s.ponomarenko@kpi.ua</a></div>
+    <div class="contacts-row"><strong>Кафедра</strong> <a href="https://apd.ipt.kpi.ua/kafedra/stuff/ponomarenko/" target="_blank" rel="noopener">apd.ipt.kpi.ua</a></div>
+    <div class="contacts-row"><strong>GitHub</strong> <a href="https://github.com/sergiokapone" target="_blank" rel="noopener">@sergiokapone</a></div>
+    <div class="contacts-row"><strong>LinkedIn</strong> <a href="https://www.linkedin.com/in/sergiokapone/" target="_blank" rel="noopener">in/sergiokapone</a></div>
+    <div class="contacts-row"><strong>ORCID</strong> <a href="https://orcid.org/0000-0002-9851-7109" target="_blank" rel="noopener"><img class="orcid-icon" src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID">0000-0002-9851-7109</a></div>
+    <div class="contacts-row"><strong>Research ID</strong> <a href="https://www.webofscience.com/wos/author/record/I-3896-2018" target="_blank" rel="noopener">I-3896-2018</a></div>
+    <div class="contacts-row"><strong>Scopus ID</strong> <a href="https://www.scopus.com/authid/detail.uri?authorId=7005144109" target="_blank" rel="noopener">7005144109</a></div>
+    <div class="contacts-row"><strong>Google Scholar</strong> <a href="https://scholar.google.com.ua/citations?user=lyOREZEAAAAJ&hl=uk" target="_blank" rel="noopener">lyOREZEAAAAJ</a></div>
+    <div class="contacts-row"><strong>Intellect</strong> <a href="https://intellect.kpi.ua/profile/psm37" target="_blank" rel="noopener">intellect.kpi.ua</a></div>
+    <div class="contacts-row"><strong>Розклад</strong> <a href="https://schedule.kpi.ua/lecturers?lecturerId=5f60288fa383ac8cbd2f3a3348f0d112f84e3ef3cd5182ef0379dfe515b2b13f" target="_blank" rel="noopener">schedule.kpi.ua</a></div>
+  </div>
+</div>
+
+<header>
+  <h1>Анотований звіт<br>за 2026 календарний рік</h1>
+</header>
+
+<div class="container">
+
+  
+  <div class="chapter">
+    <div class="chapter-title">
+      <div class="chapter-icon">I</div>
+      Наукова робота
+    </div>
+
+    <div class="section">
+      <div class="section-title">1. Опубліковані статті</div>
+      
+      
+        
+        <div class="card">
+          <span class="card-num">1</span>
+          <div class="card-body">
+               <div class="row"><span class="label">Назва:</span>   <span class="value">Дослідження впливу геометричної форми сопла на термодинамічні та газодинамічні параметри вихлопного потоку малого ТРД з ежектором</span></div>
+             <div class="row"><span class="label">Журнал:</span>  <span class="value">Теплофізика та теплоенергетика</span></div>
+             <div class="row"><span class="label">Автори:</span>  <span class="value">Макарчук Б. О., Пономаренко С. М.</span></div>
+               <div class="row"><span class="label">DOI:</span>     <span class="value"><a href="https://doi.org/10.31472/ttpe.1.2026.6" target="_blank" rel="noopener">10.31472/ttpe.1.2026.6</a></span></div>
+            
+                <div class="row"><span class="label">Бібліографічний опис (ДСТУ):</span><span class="value">Макарчук, Б. О. Дослідження впливу геометричної форми сопла на термодинамічні та газодинамічні параметри вихлопного потоку малого ТРД з ежектором / Б. О. Макарчук, С. М. Пономаренко // Теплофізика та теплоенергетика. — 2026. — Т. 48, № 1. — С. 56–64. — DOI: 10.31472/ttpe.1.2026.6.</span></div>
+          </div>
+        </div>
+        
+      
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Препринти</div>
+      
+      
+        
+        <div class="card">
+          <span class="card-num">1</span>
+          <div class="card-body">
+               <div class="row"><span class="label">Назва:</span>   <span class="value">Constraints on the Phenomenology of Dissipative Cosmological Memory from BAO (BOSS + DESI 2024) and Pantheon+ Data</span></div>
+             <div class="row"><span class="label">Автори:</span>  <span class="value">S. M. Ponomarenko</span></div>
+               <div class="row"><span class="label">DOI:</span>     <span class="value"><a href="https://doi.org/10.48550/arXiv.2606.00227" target="_blank" rel="noopener">10.48550/arXiv.2606.00227</a></span></div>
+            
+                <div class="row"><span class="label">Бібліографічний опис (ДСТУ):</span><span class="value">Ponomarenko, S. M. Constraints on the Phenomenology of Dissipative Cosmological Memory from BAO (BOSS + DESI 2024) and Pantheon+ Data [Preprint] / S. M. Ponomarenko. — arXiv:2606.00227 [gr-qc], 2026. — DOI: 10.48550/arXiv.2606.00227.</span></div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <span class="card-num">2</span>
+          <div class="card-body">
+               <div class="row"><span class="label">Назва:</span>   <span class="value">Елементи фізики плазми: навчальний посібник</span></div>
+             <div class="row"><span class="label">Автори:</span>  <span class="value">Пономаренко С. М.</span></div>
+               <div class="row"><span class="label">DOI:</span>     <span class="value"><a href="https://doi.org/10.13140/RG.2.2.25371.43047" target="_blank" rel="noopener">10.13140/RG.2.2.25371.43047</a></span></div>
+            
+                <div class="row"><span class="label">Бібліографічний опис (ДСТУ):</span><span class="value">Пономаренко, С. М. Елементи фізики плазми: навчальний посібник [Препринт] / С. М. Пономаренко. — Версія 0.1. — Zenodo, 2026. — DOI: 10.13140/RG.2.2.25371.43047.</span></div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <span class="card-num">3</span>
+          <div class="card-body">
+               <div class="row"><span class="label">Назва:</span>   <span class="value">Від інфлатона до CMB. Космологічні нотатки</span></div>
+             <div class="row"><span class="label">Автори:</span>  <span class="value">Пономаренко С. М.</span></div>
+               <div class="row"><span class="label">DOI:</span>     <span class="value"><a href="https://doi.org/10.13140/RG.2.2.15657.97123" target="_blank" rel="noopener">10.13140/RG.2.2.15657.97123</a></span></div>
+            
+                <div class="row"><span class="label">Бібліографічний опис (ДСТУ):</span><span class="value">Пономаренко, С. М. Від інфлатона до CMB. Космологічні нотатки [Препринт] / С. М. Пономаренко. — ResearchGate, 2026. — DOI: 10.13140/RG.2.2.15657.97123.</span></div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <span class="card-num">4</span>
+          <div class="card-body">
+               <div class="row"><span class="label">Назва:</span>   <span class="value">Електрика та магнетизм. Конспект лекцій (ElMagConspect)</span></div>
+             <div class="row"><span class="label">Автори:</span>  <span class="value">Пономаренко С. М.</span></div>
+               <div class="row"><span class="label">DOI:</span>     <span class="value"><a href="https://doi.org/10.13140/RG.2.2.18691.75045" target="_blank" rel="noopener">10.13140/RG.2.2.18691.75045</a></span></div>
+            
+                <div class="row"><span class="label">Бібліографічний опис (ДСТУ):</span><span class="value">Пономаренко, С. М. Електрика та магнетизм. Конспект лекцій (ElMagConspect) [Препринт] / С. М. Пономаренко. — ResearchGate, 2026. — DOI: 10.13140/RG.2.2.18691.75045.</span></div>
+          </div>
+        </div>
+        
+      
+    </div>
+
+    <div class="section">
+      <div class="section-title">3. Тези доповідей, що вийшли</div>
+      
+      
+        
+        <div class="card">
+          <span class="card-num">1</span>
+          <div class="card-body">
+             <div class="row"><span class="label">Конференція:</span>       <span class="value">XXIV Всеукраїнська науково-практична конференція студентів, аспірантів та молодих вчених «Теоретичні і прикладні проблеми фізики, математики та інформатики»</span></div>
+                    <div class="row"><span class="label">Місце проведення:</span>  <span class="value">Київ</span></div>
+                        <div class="row"><span class="label">Дата:</span>              <span class="value">13–16 травня 2026</span></div>
+                <div class="row"><span class="label">Назва доповіді:</span>    <span class="value">Апаратні платформи для високоточного збору даних у фізичних експериментах з механіки: порівняльний аналіз</span></div>
+                     <div class="row"><span class="label">Автори:</span>            <span class="value">Компанієць І. В., Пономаренко С. М.</span></div>
+             <div class="row"><span class="label">URL:</span>     <span class="value"><a href="https://drive.google.com/file/d/1RXsQc3fed5nvB8dtmYhmmeaX523CpPR7/view" target="_blank" rel="noopener">https://drive.google.com/file/d/1RXsQc3fed5nvB8dtmYhmmeaX523CpPR7/view</a></span></div>
+                        <div class="row"><span class="label">Бібліографічний опис (ДСТУ):</span><span class="value">Компанієць, І. В. Апаратні платформи для високоточного збору даних у фізичних експериментах з механіки: порівняльний аналіз / І. В. Компанієць, С. М. Пономаренко // Матеріали XXIV Всеукраїнської науково-практичної конференції студентів, аспірантів та молодих вчених «Теоретичні і прикладні проблеми фізики, математики та інформатики». — Київ, 2026. — С. 33–35. — Секція: Актуальні проблеми сучасної фізики. — URL: https://drive.google.com/file/d/1RXsQc3fed5nvB8dtmYhmmeaX523CpPR7/view</span></div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <span class="card-num">2</span>
+          <div class="card-body">
+             <div class="row"><span class="label">Конференція:</span>       <span class="value">XXIV Всеукраїнська науково-практична конференція студентів, аспірантів та молодих вчених «Теоретичні і прикладні проблеми фізики, математики та інформатики»</span></div>
+                    <div class="row"><span class="label">Місце проведення:</span>  <span class="value">Київ</span></div>
+                        <div class="row"><span class="label">Дата:</span>              <span class="value">13–16 травня 2026</span></div>
+                <div class="row"><span class="label">Назва доповіді:</span>    <span class="value">Автоматизація машини Атвуда на базі Arduino</span></div>
+                     <div class="row"><span class="label">Автори:</span>            <span class="value">Скуря К. О., Пономаренко С. М.</span></div>
+             <div class="row"><span class="label">URL:</span>     <span class="value"><a href="https://drive.google.com/file/d/1mvVApvU9ZPZT4GrPm5Vc7iSmf2iLXFHk/view" target="_blank" rel="noopener">https://drive.google.com/file/d/1mvVApvU9ZPZT4GrPm5Vc7iSmf2iLXFHk/view</a></span></div>
+                        <div class="row"><span class="label">Бібліографічний опис (ДСТУ):</span><span class="value">Скуря, К. О. Автоматизація машини Атвуда на базі Arduino / К. О. Скуря, С. М. Пономаренко // Матеріали XXIV Всеукраїнської науково-практичної конференції студентів, аспірантів та молодих вчених «Теоретичні і прикладні проблеми фізики, математики та інформатики». — Київ, 2026. — С. 74–76. — Секція: Актуальні проблеми сучасної фізики. — URL: https://drive.google.com/file/d/1mvVApvU9ZPZT4GrPm5Vc7iSmf2iLXFHk/view</span></div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <span class="card-num">3</span>
+          <div class="card-body">
+             <div class="row"><span class="label">Конференція:</span>       <span class="value">XXIV Всеукраїнська науково-практична конференція студентів, аспірантів та молодих вчених «Теоретичні і прикладні проблеми фізики, математики та інформатики»</span></div>
+                    <div class="row"><span class="label">Місце проведення:</span>  <span class="value">Київ</span></div>
+                        <div class="row"><span class="label">Дата:</span>              <span class="value">13–16 травня 2026</span></div>
+                <div class="row"><span class="label">Назва доповіді:</span>    <span class="value">Профілювання соплового тракту для управління термогазодинамічними параметрами малого ТРД</span></div>
+                     <div class="row"><span class="label">Автори:</span>            <span class="value">Комаров К. І., Макарчук Б. О., Пономаренко С. М.</span></div>
+             <div class="row"><span class="label">URL:</span>     <span class="value"><a href="https://drive.google.com/file/d/1l-K4rwPI4UvRumAiYc-Epxk0i5XF-UCD/view" target="_blank" rel="noopener">https://drive.google.com/file/d/1l-K4rwPI4UvRumAiYc-Epxk0i5XF-UCD/view</a></span></div>
+                        <div class="row"><span class="label">Бібліографічний опис (ДСТУ):</span><span class="value">Комаров, К. І. Профілювання соплового тракту для управління термогазодинамічними параметрами малого ТРД / К. І. Комаров, Б. О. Макарчук, С. М. Пономаренко // Матеріали XXIV Всеукраїнської науково-практичної конференції студентів, аспірантів та молодих вчених «Теоретичні і прикладні проблеми фізики, математики та інформатики». — Київ, 2026. — С. 128–131. — Секція: Фізика енергетичних систем. — URL: https://drive.google.com/file/d/1l-K4rwPI4UvRumAiYc-Epxk0i5XF-UCD/view</span></div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <span class="card-num">4</span>
+          <div class="card-body">
+             <div class="row"><span class="label">Конференція:</span>       <span class="value">XXIV Всеукраїнська науково-практична конференція студентів, аспірантів та молодих вчених «Теоретичні і прикладні проблеми фізики, математики та інформатики»</span></div>
+                    <div class="row"><span class="label">Місце проведення:</span>  <span class="value">Київ</span></div>
+                        <div class="row"><span class="label">Дата:</span>              <span class="value">13–16 травня 2026</span></div>
+                <div class="row"><span class="label">Назва доповіді:</span>    <span class="value">Моделювання та параметризація одноканального паливного елемента</span></div>
+                     <div class="row"><span class="label">Автори:</span>            <span class="value">Мітько Є. С., Пономаренко С. М.</span></div>
+             <div class="row"><span class="label">URL:</span>     <span class="value"><a href="https://drive.google.com/file/d/1-Onpp7zDh6HvjsZ4n6Xo1JhT238gaO5V/view" target="_blank" rel="noopener">https://drive.google.com/file/d/1-Onpp7zDh6HvjsZ4n6Xo1JhT238gaO5V/view</a></span></div>
+                        <div class="row"><span class="label">Бібліографічний опис (ДСТУ):</span><span class="value">Мітько, Є. С. Моделювання та параметризація одноканального паливного елемента / Є. С. Мітько, С. М. Пономаренко // Матеріали XXIV Всеукраїнської науково-практичної конференції студентів, аспірантів та молодих вчених «Теоретичні і прикладні проблеми фізики, математики та інформатики». — Київ, 2026. — С. 132–135. — Секція: Фізика енергетичних систем. — URL: https://drive.google.com/file/d/1-Onpp7zDh6HvjsZ4n6Xo1JhT238gaO5V/view</span></div>
+          </div>
+        </div>
+        
+      
+    </div>
+
+    <div class="section">
+      <div class="section-title">4. Патенти</div>
+      
+      
+        <p class="empty">— відомостей не подано —</p>
+      
+    </div>
+  </div>
+
+  
+  <div class="chapter">
+    <div class="chapter-title">
+      <div class="chapter-icon">II</div>
+      Методична робота
+    </div>
+
+    <div class="section">
+      <div class="section-title">1. Видані методичні посібники</div>
+      
+      
+        <p class="empty">— відомостей не подано —</p>
+      
+    </div>
+  </div>
+
+
+</div>
+
+</div>
+
+<footer>
+  Звіт згенеровано автоматично · 15.12.2026 10:09 · КПІ ім. Ігоря Сікорського
+</footer>
+</body>
+</html>

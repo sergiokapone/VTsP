@@ -16,6 +16,10 @@ meta:
 # НАУКОВА РОБОТА
 # ===================================================
 science:
+  preprints:
+    - title: "Constraints on the Phenomenology of Dissipative Cosmological Memory from BAO (BOSS + DESI 2024) and Pantheon+ Data"
+      authors: "S. M. Ponomarenko"
+      dstu: "Ponomarenko, S. M. Constraints on the Phenomenology of Dissipative Cosmological Memory from BAO (BOSS + DESI 2024) and Pantheon+ Data [Preprint] / S. M. Ponomarenko. — arXiv:2606.00227 [gr-qc], 2026. — DOI: 10.48550/arXiv.2606.00227."
   # 1. Подані статті (ще не опубліковані)
   submitted_articles: []
   # 2. Опубліковані статті (вийшли у II кварталі)
