@@ -354,7 +354,7 @@
     </div>
 
     <div class="section">
-      <div class="section-title">2. Препринти</div>
+      <div class="section-title">2. Препринти статей <span class="badge badge-blue">Препринт</span></div>
       {% set items = science.preprints | valid_items %}
       {% if items %}
         {% for item in items %}
@@ -452,6 +452,27 @@
             {% if item.faculty %}  <div class="row"><span class="label">Факультет:</span>    <span class="value">{{ item.faculty }}</span></div>{% endif %}
             {% if item.institute %}<div class="row"><span class="label">Інститут:</span>     <span class="value">{{ item.institute }}</span></div>{% endif %}
             {% if item.notes %}    <div class="row"><span class="label">Примітки:</span>     <span class="value">{{ item.notes }}</span></div>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="empty">— відомостей не подано —</p>
+      {% endif %}
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Препринти методичних розробок <span class="badge badge-blue">Препринт</span></div>
+      {% set items = methodical.preprints | valid_items %}
+      {% if items %}
+        {% for item in items %}
+        <div class="card">
+          <span class="card-num">{{ loop.index }}</span>
+          <div class="card-body">
+            {% if item.title %}   <div class="row"><span class="label">Назва:</span>   <span class="value">{{ item.title }}</span></div>{% endif %}
+            {% if item.authors %} <div class="row"><span class="label">Автори:</span>  <span class="value">{{ item.authors }}</span></div>{% endif %}
+            {% if item | doi %}   <div class="row"><span class="label">DOI:</span>     <span class="value"><a href="https://doi.org/{{ item | doi }}" target="_blank" rel="noopener">{{ item | doi }}</a></span></div>
+            {% elif item | url %} <div class="row"><span class="label">URL:</span>     <span class="value"><a href="{{ item | url }}" target="_blank" rel="noopener">{{ item | url }}</a></span></div>{% endif %}
+            {% if item.dstu %}    <div class="row"><span class="label">Бібліографічний опис (ДСТУ):</span><span class="value">{{ item.dstu }}</span></div>{% endif %}
           </div>
         </div>
         {% endfor %}

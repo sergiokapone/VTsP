@@ -40,6 +40,7 @@ KEYS = {
     ("science", "published_abstracts"): fields("conference_name", "report_title"),
     ("science", "submitted_abstracts"): fields("conference_name", "report_title"),
     ("science", "patents"): fields("title"),
+    ("methodical", "preprints"): fields("title"),
     ("methodical", "completed_manuals"): fields("title"),
     ("methodical", "in_progress_manuals"): fields("title"),
     ("methodical", "courses_taught"): fields("course_name"),
